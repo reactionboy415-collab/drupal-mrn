@@ -108,6 +108,24 @@ class CommitParserTest extends TestCase
             true,
             ['userA', 'userB', 'userC'],
         ];
+        $message_with_ai = "chore: update Strikethroo to 4.7.0\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>";
+        yield 'ai co-author' => [
+            (object) [
+                'title' => 'chore: update Strikethroo to 4.7.0',
+                'message' => $message_with_ai,
+            ],
+            false,
+            []
+        ];
+        $message_mixed_ai_human = "chore: update Strikethroo to 4.7.0\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: human <human@example.com>";
+        yield 'mixed ai and human' => [
+            (object) [
+                'title' => 'chore: update Strikethroo to 4.7.0',
+                'message' => $message_mixed_ai_human,
+            ],
+            false,
+            ['human']
+        ];
     }
 
     #[DataProvider('commitsNids')]

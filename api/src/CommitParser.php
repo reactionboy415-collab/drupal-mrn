@@ -27,10 +27,18 @@ final class CommitParser {
             }
         }
 
+        $excluded_emails = [
+            'noreply@anthropic.com',
+        ];
+
         // Split message into lines and check each for username patterns.
         foreach (explode("\n", $message) as $line) {
             $line = trim($line);
-            if (preg_match('/^(?:By|Authored-by|Co-authored-by):\s*([^<]+)(?:\s*<[^>]+>)?$/i', $line, $matches)) {
+            if (preg_match('/^(?:By|Authored-by|Co-authored-by):\s*([^<]+)(?:\s*<([^>]+)>)?$/i', $line, $matches)) {
+                $email = $matches[2] ?? '';
+                if (in_array($email, $excluded_emails, true)) {
+                    continue;
+                }
                 $usernames[] = ltrim(trim($matches[1]), '@');
             }
         }
